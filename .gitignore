@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+dist-ssr/
+
+# Environment variables & secrets — NEVER commit real API keys
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Uploaded ID images / test documents — never commit personal data
+uploads/
+*.jpg
+*.jpeg
+*.png
+!client/**/*.png
+
+# Logs
+*.log
+npm-debug.log*
+
+# Tooling / AI-agent config (contains local machine paths)
+.claude/
+
+# Use npm; ignore stray yarn lockfile
+yarn.lock
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
