@@ -21,7 +21,7 @@ React (upload ID + selfie)
 | Day | Feature | Concept |
 |---|---|---|
 | ✅ 1 | ID document analysis | **Claude vision + structured outputs** |
-| ☐ 2 | Selfie upload + face match | AWS Rekognition `CompareFaces` |
+| ✅ 2 | Selfie upload + face match | **AWS Rekognition `CompareFaces`** |
 | ☐ 3 | Liveness / anti-spoof check | AWS Rekognition Face Liveness |
 | ☐ 4 | Decision engine | combine scores → approve/reject/review + reason |
 | ☐ 5 | Review dashboard + persistence | store & audit verifications |
@@ -42,6 +42,23 @@ npm run dev                 # → http://localhost:5173
 ```
 
 Open http://localhost:5173 and upload a sample ID image (use a fake/sample ID for testing — never a real person's document you don't have consent for).
+
+## AWS setup (for Day 2 face match)
+
+The face-match feature uses AWS Rekognition (free tier: 5,000 images/month for 12 months). Day 1 works without it; the app shows a "configure AWS" message until you add keys.
+
+1. Create a free AWS account at [aws.amazon.com](https://aws.amazon.com).
+2. In the **IAM** console → Users → create a user → attach the **`AmazonRekognitionFullAccess`** policy.
+3. Create an **access key** for that user (type: "Application running outside AWS").
+4. Put the keys in `server/.env`:
+   ```
+   AWS_ACCESS_KEY_ID=AKIA...
+   AWS_SECRET_ACCESS_KEY=...
+   AWS_REGION=us-east-1
+   ```
+5. Restart the backend. The face-match button now works.
+
+> 🔒 AWS keys are secrets — they go in `.env` (git-ignored), never in `.env.example`.
 
 ## License
 
